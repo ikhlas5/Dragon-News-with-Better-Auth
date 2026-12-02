@@ -2,9 +2,11 @@ import React from 'react';
 import logo from "@/assets/logo.png";
 import Image from "next/image";
 import { format } from "date-fns";
+import { TypingAnnimationComponent } from '@/componetnts/TypingAnnimationComponent';
 const Header = () => {
     return (
         <div className="text-center py-8 space-y-2">
+            <TypingAnnimationComponent/>
             <Image
                 src={logo}
                 width={300}

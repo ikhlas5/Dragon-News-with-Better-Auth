@@ -1,6 +1,6 @@
 import { Montserrat, Poppins } from "next/font/google";
 import "./globals.css";
-
+import { Providers } from "./providers";
 const poppins = Poppins({
   variable: "--font-poppins",
   subsets: ["latin"],
@@ -20,11 +20,16 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html
-    lang="en"
+      lang="en"
+      suppressHydrationWarning
     data-theme="light"
       className={` h-full antialiased`}
     >
-      <body className={`${poppins.className} min-h-full flex flex-col`}>{children}</body>
+      <body className={`${poppins.className} min-h-full bg-background text-foreground container mx-auto px-10 `}>
+        <Providers>
+          {children}
+        </Providers>  
+      </body>
     </html>
   );
 }

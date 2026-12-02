@@ -8,7 +8,7 @@ import { IoIosStar } from 'react-icons/io';
 const NewsCard = ({ news }) => {
     // console.log(news);
     return (
-        <div className="card bg-base-100 shadow-sm">
+        <div className="card bg-base-100 text-base-content shadow-sm">
             <div className="card-body">
                 {/* Author info */}
                 <div className="flex justify-between items-center bg-slate-200 p-4">
