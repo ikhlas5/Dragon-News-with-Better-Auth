@@ -1,9 +1,15 @@
-import React from 'react';
+'use client';
+import React, { useEffect, useState } from 'react';
 import logo from "@/assets/logo.png";
 import Image from "next/image";
 import { format } from "date-fns";
 import { TypingAnnimationComponent } from '@/componetnts/TypingAnnimationComponent';
 const Header = () => {
+     const [date, setDate] = useState("");
+
+    useEffect(() => {
+        setDate(format(new Date(), "EEEE, MMM dd, yyyy"));
+    }, []);
     return (
         <div className="text-center py-8 space-y-2">
             <TypingAnnimationComponent/>
@@ -15,7 +21,7 @@ const Header = () => {
                 className="mx-auto"
             />
             <p>Journalism Without Fear or Favour</p>
-            <p>{format(new Date(), "EEEE, MMM dd, yyyy")}</p>
+            <p className="text-gray-500">{date}</p>
         </div>
     );
 };
