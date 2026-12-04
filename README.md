@@ -5,7 +5,7 @@
 ---
 
 ## 🚀 Live Demo
-*(Add your live deployment link here, e.g., Vercel)*
+
 - **Live Site:** [https://dragon-news-with-better-auth-tqdl.vercel.app](https://dragon-news-with-better-auth-tqdl.vercel.app)
 
 ---
