@@ -1,19 +1,36 @@
+'use client';
 import React from 'react';
 import { FaFacebookF, FaGithub, FaGoogle, FaInstagram, FaTwitter } from 'react-icons/fa';
 import { socialLinks } from '@/lib/socialsLinkData/socialData';
 import Link from 'next/link';
 import RightGallary from '../gallary/RightGallary';
 import PromoBanner from '../gallary/PromoBanner';
+import { authClient } from '@/lib/auth-client';
 const RightSidebar = () => {
+  const handleGoogleSignin = async () => {
+    const data = await authClient.signIn.social({
+      provider: "google",
+    });
+
+    console.log(data, "data");
+  };
+
+  const handleGithubSignin = async () => {
+    const data = await authClient.signIn.social({
+      provider: "github",
+    });
+
+    console.log(data, "data");
+  };
   return (
     <div>
       <h2 className="font-bold text-lg mb-4">Login with</h2>
       <div className="flex flex-col gap-2">
-        <button className="btn border-blue-500 text-blue-500">
+        <button onClick={handleGoogleSignin} className="btn border-blue-500 text-blue-500">
           <FaGoogle />
           Login with google
         </button>
-        <button className="btn">
+        <button onClick={handleGithubSignin} className="btn">
           <FaGithub />
           Login with github
         </button>

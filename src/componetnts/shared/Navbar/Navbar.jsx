@@ -1,3 +1,4 @@
+'use client';
 import Image from "next/image";
 import Link from "next/link";
 import React from "react";
@@ -5,8 +6,12 @@ import userAvatar from "@/assets/user.png";
 import logo from "@/assets/nav-logo.png";
 import NavLink from "./NavLink";
 import { ThemeSwitch } from "./ThemeToggole";
+import { authClient } from "@/lib/auth-client";
 
 const Navbar = () => {
+  const { data: session, isPending } = authClient.useSession();
+  const user = session?.user;
+  console.log(user, isPending, "user");
   return (
     <div className="container mx-auto flex justify-between gap-4 mt-6">
       <div>
@@ -33,11 +38,31 @@ const Navbar = () => {
       </ul>
 
       <div className="flex items-center gap-2">
-        <ThemeSwitch/>
-        <Image src={userAvatar} alt="User avatar" width={60} height={60} />
-        <button className="btn bg-purple-500 text-white">
-          <Link href={"/login"}>Login</Link>
-        </button>
+        <ThemeSwitch />
+        {isPending ? (
+          <span className="loading loading-spinner loading-lg"></span>
+        ) : user ? (
+          <div className="flex items-center gap-2">
+            <h2>Hello, {user.name}</h2>
+            <Image
+              src={user.image || userAvatar}
+              alt="User avatar"
+              width={50}
+                height={50}
+                className="rounded-full p-1 border-2 border-purple-500"
+            />
+            <button
+              className="btn bg-purple-500 text-white"
+              onClick={async () => await authClient.signOut()}
+            >
+              Logout
+            </button>
+          </div>
+        ) : (
+          <button className="btn bg-purple-500 text-white">
+            <Link href={"/login"}>Login</Link>
+          </button>
+        )}
       </div>
     </div>
   );
