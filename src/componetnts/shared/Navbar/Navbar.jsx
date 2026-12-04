@@ -7,6 +7,7 @@ import logo from "@/assets/nav-logo.png";
 import NavLink from "./NavLink";
 import { ThemeSwitch } from "./ThemeToggole";
 import { authClient } from "@/lib/auth-client";
+import { MdOutlineLogout } from "react-icons/md";
 
 const Navbar = () => {
   const { data: session, isPending } = authClient.useSession();
@@ -55,7 +56,7 @@ const Navbar = () => {
               className="btn bg-purple-500 text-white"
               onClick={async () => await authClient.signOut()}
             >
-              Logout
+              <MdOutlineLogout />
             </button>
           </div>
         ) : (
