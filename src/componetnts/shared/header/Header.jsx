@@ -20,7 +20,7 @@ const Header = () => {
                 alt="Logo"
                 className="mx-auto"
             />
-            <p>Journalism Without Fear or Favour</p>
+            <p className="text-lg font-semibold"> Journalism Without Fear or Favour</p>
             <p className="text-gray-500">{date}</p>
         </div>
     );
