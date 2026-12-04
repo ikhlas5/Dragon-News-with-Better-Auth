@@ -1,36 +1,56 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# 🐉 Dragon News — Modern News Portal
 
-## Getting Started
+**Dragon News** is a responsive, full-stack news portal web application built with **Next.js** and **Tailwind CSS**. It allows users to browse breaking news, filter articles by category, read detailed news reports, and securely authenticate using **Better Auth**.
 
-First, run the development server:
+---
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## 🚀 Live Demo
+*(Add your live deployment link here, e.g., Vercel)*
+- **Live Site:** [https://dragon-news-with-better-auth-tqdl.vercel.app](https://dragon-news-with-better-auth-tqdl.vercel.app)
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## ✨ Key Features
+- **Category-Based News Browsing:** Filter news dynamically across multiple categories (Breaking News, Sports, Entertainment, Culture, etc.).
+- **Detailed News View:** Read full articles on dedicated `/details/[id]` pages with clean typography and responsive layouts.
+- **Secure Authentication:** User registration and login powered by **Better Auth** (supporting Email/Password and social logins like Google & GitHub).
+- **Dark & Light Mode:** Seamless theme switching built with **DaisyUI** and **Tailwind CSS**.
+- **Responsive Design:** Fully optimized for desktop, tablet, and mobile devices with sticky sidebars and dynamic promo banners.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+---
 
-## Learn More
+## 🛠️ Tech Stack
+- **Frontend:** React, Next.js (App Router), JavaScript (ES6+)
+- **Styling:** Tailwind CSS, DaisyUI
+- **Authentication:** Better Auth
+- **Database:** MongoDB
+- **API & Data Source:** Programming Hero News API
 
-To learn more about Next.js, take a look at the following resources:
+---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## ⚙️ Getting Started (Run Locally)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. **Clone the repository:**
+   ```bash
+   git clone [https://github.com/ikhlas5/dragon-news.git](https://github.com/ikhlas5/dragon-news.git)
+   cd dragon-news
+1. Install dependencies:
+    Bash
+    npm install
+2. Set up environment variables:
+    Create a .env.local file in the root directory and add your credentials:
 
-## Deploy on Vercel
+    Code snippet
+    MONGODB_URI=your_mongodb_connection_string
+    BETTER_AUTH_SECRET=your_better_auth_secret
+    BETTER_AUTH_URL=http://localhost:3000
+3. Run the development server:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+    Bash
+    npm run dev
+## Folder Structure
+src/
+├── app/                # Next.js App Router pages (Home, Category, Details)
+├── assets/             # Static images and banners
+├── components/         # Reusable UI components (Navbar, Sidebars, Gallary)
+└── lib/                # API helpers, database config, and static data
